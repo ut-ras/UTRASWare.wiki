@@ -16,6 +16,7 @@ the QTR Reflectance sensor array is an array (board with a line of sensors equal
 The sensor will have either 8 or 3 infrared LED/phototransistor pairs (black chips mounted on sensor board shown in picture below) that are capable of turning the reflectance of an object to an analog voltage from 0V to 3.3V. A white object (which reflects a high amount of light) will be detected by the sensor as high reflectance and hence output an analog voltage close to 0V. On the other hand, a black object (which reflects a small amount of light) will be detected by the sensor as low reflectance and output an analog voltage close to 3.3V.
 
 
-### **_What applications can it have?_**
+### **_For what can it be used?_**
+The sensor was mainly designed to be used as a line sensor.
 
 
