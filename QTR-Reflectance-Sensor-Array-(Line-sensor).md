@@ -12,6 +12,8 @@
 the QTR Reflectance sensor array is an array (board with a line of sensors equally spread out) of sensors that output an analog voltage based on the reflectance of the object directly in front of it. There is the QTR-8A reflectance sensor, which contains 8 analog reflectance sensors and there is the QTR-3A reflectance sensor which contains 3 analog reflectance sensors. 
 
 
+### **_Specifications_**
+
 ### **_How does it work?_**
 The sensor will have either 8 or 3 infrared LED/phototransistor pairs (black chips mounted on sensor board shown in picture below) that are capable of turning the reflectance of an object to an analog voltage from 0V to 3.3V. A white object (which reflects a high amount of light) will be detected by the sensor as high reflectance and hence output an analog voltage close to 0V. On the other hand, a black object (which reflects a small amount of light) will be detected by the sensor as low reflectance and output an analog voltage close to +3.3V. Any other color between black and white will have a voltage of anywhere between 0V and +3.3V.
 
@@ -31,4 +33,8 @@ It can be used as a general proximity sensor using the fact that the sensors onl
 
 It can be used as a simple reflectance sensor by figuring out what value the sensor outputs for each colored object. For example, a red object might make the sensor output a value of 3000 while blue might make it output a value of 1000, so you can use that fact to distinguish between different color objects. This might be helpful if the robot has pick up or avoid a certain color object. 
 
+
+### **_How to Interface with Sensor_**
+
+### **_Example Codes_**
 
