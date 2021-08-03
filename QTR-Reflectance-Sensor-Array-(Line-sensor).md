@@ -151,6 +151,21 @@ int main(void){
    }
 }
 ```
+7. Finally, use the data from sensors to make the robot do something: the possibilities are endless! Below is an example of one way the data can be used and how to access it within the declared instance of "LineSensorData_t sensor".
 
-### **_Example Codes_**
+```
+#include <lib/LineSensor/LineSensor.h>
 
+LineSensorData_t sensor;
+
+int main(void){
+
+   while(1){
+ 
+        //Read from the QTR Reflectance sensors and get boolean array using a threshold of 2048
+	if(sensor.SensorValues[0] > 2048){
+            DoSomething();
+        } 
+   }
+}
+```
