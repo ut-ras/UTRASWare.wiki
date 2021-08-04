@@ -102,6 +102,8 @@ int main(void){
 
 * **third parameter:** The name of the variable of type "GPIOConfig_t" for the GPIO digital input for the EN pin.
 ```
+DistanceSensor_t sensor;
+
 int main(void){
 
    
@@ -119,6 +121,8 @@ int main(void){
 * **Second parameter:** The name of the analog pin from the TM4C you are going to use for the sensor (look at the ADC library for full list of analog pins and their names).
 
 ```
+DistanceSensor_t sensor;
+
 int main(void){
 
    
@@ -127,6 +131,61 @@ int main(void){
     
     DistanceSensor_Init(DistanceSensor_ENInit(&sensor, PD2);
 }
+```
+
+
+
+6. Use either "DistanceSensor_SetInterrupt" or "DistanceSensor_Read" to update the data from the sensor. If you want to constantly check the data from the sensor every so often, it os highly recommended to use the "DistanceSensor_SetInterrupt" function. On the other hand, if you want to update the data at a specific time, it is recommended to use the "DistanceSensor_Read" function. the most recent data from the sensor will be stored in the "data" field of the DistanceSensor_t variable. It is accessible by: <name of variable>.data. i.e: if the name of the variable is "sensor" then to access the data field you would do: sensor.data. 
+
+
+**Using DistanceSensor_SetInterrupt:**
+
+This function initializes an interrupt that will be triggered at the desired frequency and that will update the data from the sensor. 
+
+* **First parameter:** The variable of type "DistanceSensor_t" declared in step 3 passed as a pointer by simply putting a '&' in front of the variable name.
+
+* **Second parameter:** the frequency at which you want the sensor data to be updated at, given in Hz. Note: in order to not lose any data from sensor, it is highly recommended that you set the frequency of the interrupt at more than twice the update frequency of the sensor (look at the "Specifications" section for the sensor's update rate). i.e: if the update frequency of the sensor is 100 Hz, you will need to call the interrupt at at least 201 Hz. 
+
+* **Third parameter:** the timer that you want to use for the interrupt. You cannot use two timer at once. Look at the Timers library for a full list of all the available timers. 
+
+* **Fourth parameter:** the priority of the interrupt ranging from 0-7 where 0 is the highest priority while 7 is the lowest. 
+
+```
+DistanceSensor_t sensor;
+
+int main(void){
+
+  /**
+    * setup an interrupt for distance sensor that triggers and reads the analog voltage from OUT
+    * at 200 Hz (every 50 microseconds) using TIMER_0A for the interrupt and setting the interrupt 
+    * to priority 0 (highest priority).
+    **/
+    DistanceSensor_SetInterrupt(&sensor, 201, TIMER_0A, 0);
+}
+```
+
+**Using DistanceSensor_Read:**
+
+
+
+This function updates the data field for the sensor once when it is called, so it is not periodic and should be called within the main loop. 
+
+
+* **First parameter:** The variable of type "DistanceSensor_t" declared in step 3 passed as a pointer by simply putting a '&' in front of the variable name.
+
+```
+DistanceSensor_t sensor;
+
+int main(void){
+
+
+    /* main loop */
+    while(1){
+      
+    DistanceSensor_Read(&sensor);
+    }
+}
+
 ```
 
 
