@@ -162,7 +162,6 @@ int main(void){
 
    while(1){
  
-        //Read from the QTR Reflectance sensors and get boolean array using a threshold of 2048
 	if(sensor.SensorValues[0] > 2048){
             DoSomething();
         } 
