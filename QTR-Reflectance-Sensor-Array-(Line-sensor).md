@@ -168,3 +168,9 @@ int main(void){
    }
 }
 ```
+
+### **_More Resources:_**
+
+User's Guide: https://www.pololu.com/docs/pdf/0J12/QTR-8x.pdf
+
+QRE1113GR SMT Reflective Object Sensor datasheet: https://www.pololu.com/file/0J117/QRE1113GR.pdf
