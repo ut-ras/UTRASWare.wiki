@@ -83,10 +83,49 @@ int main(void){
 
    /* Initialize PD2 GPIO to read analog voltage OUT pin of sensor */
     GPIOConfig_t PD2Config = {PIN_D2, NONE, false, true, 8, true};
+    GPIOInit(PD2Config);
+		
 
     /* Initialize PA7 GPIO for enable pin (EN) */
      GPIOConfig_t PA7Config = {PIN_A7, NONE,true, false, 0, false};
+     GPIOInit(PA7Config);
 
+}
+```
+
+5. Initialize the ADC using "ADC_init" and the distance sensor using either "DistanceSensor_ENInit" if using EN pin feature or "DistanceSensor_Init" if not.
+
+**Using DistanceSensor_ENInit:**
+* **first parameter:** The variable of type "DistanceSensor_t" declared in step 3 passed as a pointer by simply putting a '&' in front of the variable name.
+
+* **Second parameter:** The name of the analog pin from the TM4C you are going to use for the sensor (look at the ADC library for full list of analog pins and their names).
+
+* **third parameter:** The name of the variable of type "GPIOConfig_t" for the GPIO digital input for the EN pin.
+```
+int main(void){
+
+   
+    ADC_Init(); //initialize ADC
+
+    
+    DistanceSensor_ENInit(DistanceSensor_ENInit(&sensor, PD2, PA7Config);
+}
+```
+
+**Using DistanceSensor_Init:**
+
+* **First parameter:** The variable of type "DistanceSensor_t" declared in step 3 passed as a pointer by simply putting a '&' in front of the variable name.
+
+* **Second parameter:** The name of the analog pin from the TM4C you are going to use for the sensor (look at the ADC library for full list of analog pins and their names).
+
+```
+int main(void){
+
+   
+    ADC_Init(); //initialize ADC
+
+    
+    DistanceSensor_Init(DistanceSensor_ENInit(&sensor, PD2);
 }
 ```
 
