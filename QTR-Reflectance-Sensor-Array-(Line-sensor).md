@@ -31,20 +31,20 @@ The sensor will have either 8 or 3 infrared LED/phototransistor pairs (black chi
 
 ### **_What can it be used for?_**
 
-Sensor is mainly designed to be used as a line senson by placing the sensor in such a way that you can detect changes in color along a path. i.e, if robot has to go through a path marked by black tape where the floor is white, the QTR reflectance sensor can be placed across the width of the robot (could be placed some other way as well) such that some of the sensors detect when the left/right side of the robot is on top of the black tape; this way, you know your robot has to turn left or right depending on which side the black tape was detected. The way you could make this work, is by constantly checking the values of your leftmost/rightmost sensors until they detect a low reflectance color (black) and have the software trigger a function (which you would have to write/code) that turns the robot left or right (something along the lines of "robot_TurnLeft" or "Robot_TurnRight").
+Sensor is mainly designed to be used as a line sensor by placing the sensor in such a way that you can detect changes in color along a path. i.e, if robot has to go through a path marked by black tape where the floor is white, the QTR reflectance sensor can be placed across the width of the robot (could be placed some other way as well) such that some of the sensors detect when the left/right side of the robot is on top of the black tape; this way, you know your robot has to turn left or right depending on which side the black tape was detected. The way you could make this work, is by constantly checking the values of your leftmost/rightmost sensors until they detect a low reflectance color (black) and have the software trigger a function (which you would have to write/code) that turns the robot left or right (something along the lines of "robot_TurnLeft" or "Robot_TurnRight").
 
 
 
-The sensor can also be used as a general proximity sensor using the fact that the sensors only detect the reflectance of objects at a very short distance (distance). You have to find out what value it outputs whenever there is no object near it and when there's an object near it. of course, the value the sensor will output when an object is near will depend on the color of the object, so keep in mind that it will only work with objects of certain colors. you can make it do something especific whenever the sensor's value changes to a value that is not the value when there is no object near it. this can be useful to avoid having the robot crash into a wall. 
+The sensor can also be used as a general proximity sensor using the fact that the sensors only detect the reflectance of objects at a very short distance (distance). You have to find out what value it outputs whenever there is no object near it and when there is an object near it. of course, the value the sensor will output when an object is near will depend on the color of the object, so keep in mind that it will only work with objects of certain colors. you can make it do something specific whenever the sensor's value changes to a value that is not the  default value when there is no object near it. this can be useful to avoid having the robot crash into a wall. 
 
 
 
-It can also be used as a simple reflectance sensor by figuring out what value the sensor outputs for each colored object. For example, a red object might make the sensor output a value of 3000 while blue might make it output a value of 1000, so you can use that fact to distinguish between different color objects. This might be helpful if the robot has pick up or avoid a certain color object. 
+It can also be used as a simple reflectance sensor by figuring out what value the sensor outputs for each colored object. For example, a red object might make the sensor output a value of 3000 while blue might make it output a value of 1000, so you can use that fact to distinguish between different color objects. This might be helpful if the robot has pick up or avoid a certain colored object. 
 
 
 ### **_How to Interface with Sensors_**
 
-In order to read the output analog voltages from sensors, you must use a microcontroller's analog-to-digital converter (ADC). You can use the "ADC" driver/library to initialize the TM4C's ADC and analog pins to read the output voltages from the sensors. The TM4C can read analog voltages of up to +3.3V, so when using the TM4C's ADC you will get a value ranging from 0-4095. a value of 0 indicates a analog voltage close to 0V while a value of 4095 indicates a voltage close to +3.3V. Any value in between indicates a corresponding voltage between 0V and +3.3v with a step size of approximately 0.8 mV (smallest change in voltage detectable by the ADC).
+In order to read the output analog voltages from sensors, you must use a microcontroller's analog-to-digital converter (ADC). You can use the "ADC" library to initialize the TM4C's ADC and analog pins to read the output voltages from the sensors. The TM4C can read analog voltages of up to +3.3V, so when using the TM4C's ADC you will get a value ranging from 0-4095. a value of 0 indicates a analog voltage close to 0V while a value of 4095 indicates a voltage close to +3.3V. Any value in between indicates a corresponding voltage between 0V and +3.3v with a step size of approximately 0.8 mV (smallest change in voltage detectable by the ADC).
 
 
 
@@ -110,7 +110,7 @@ int main(void){
 
 ```
 
-6. Use one of the two methods in LineSensor library to read data from sensors
+6. Use one of the two methods in LineSensor library to read/update data from sensors. the two methods are: LineSensor_GetIntegerArray & LineSensor_GetBoolArray. There will be more information about them below, but you can always check the LineSensor library for more details.
 
 
 
