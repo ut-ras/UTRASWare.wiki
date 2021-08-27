@@ -190,4 +190,21 @@ int main(void){
 
 
 
+7. Finally, use the data from sensors to make the robot do something dependent on that data. Below is an example of how sensor data an be used and how to access it.
+
+```
+DistanceSensor_t sensor;
+
+int main(void){
+   
+    while(1){
+    
+        if(sensor.data < 2048){
+            RobotDance();
+        }
+    }
+}
+
+```
+
 
