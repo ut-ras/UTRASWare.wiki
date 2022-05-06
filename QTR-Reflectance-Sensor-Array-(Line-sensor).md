@@ -8,7 +8,7 @@
 **QTR-3A Sensor**
 ![](https://a.pololu-files.com/picture/0J4634.98x98.jpg?0f0149ee8924596844aa274cc0b34632)
 
-### **_THE QTR Reflectance sensor is a Line Sensor_** 
+### **_What Is it?_** 
 the QTR Reflectance sensor array is an array (board with a line of sensors equally spread out) of sensors that output an analog voltage based on the reflectance of the object directly in front of it. There is the QTR-8A reflectance sensor which contains 8 analog reflectance sensors and the QTR-3A reflectance sensor which contains 3 analog reflectance sensors. 
 
 
@@ -25,7 +25,7 @@ the QTR Reflectance sensor array is an array (board with a line of sensors equal
 
 
 
-### **_QTR measured an object's reflectance_**
+### **_How does it work?_**
 The sensor will have either 8 or 3 infrared LED/phototransistor pairs (black chips mounted on sensor board) that are capable of turning the reflectance of an object to an analog voltage from 0V to 3.3V. A white object (which reflects a high amount of light) will be detected by the sensor as high reflectance and hence output an analog voltage close to 0V. On the other hand, a black object (which reflects a small amount of light) will be detected by the sensor as low reflectance and output an analog voltage close to +3.3V. Any other color between black and white will have a voltage of anywhere between 0V and +3.3V.
 
 
