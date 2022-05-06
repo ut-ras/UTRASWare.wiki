@@ -32,18 +32,13 @@ The sensor uses infrared light to detect how far an object is from it and conver
 ### **_What can it be used for?_**
 
 
-The distance sensor can obviously be used to detect the distance of objects for whatever means you may need it. You can do this by working with analog values or by linearizing the output voltages and converting them into a set distance using software (how to do this is shown further below).
-
-
-
-
-The sensor can also be used as a proximity sensor by setting a threshold of analog voltage (or a distance if the output voltages are linearized) to make the robot do a specific task if it comes too close to an object. 
+The distance sensor can be used to detect the distance from the sensor to objects. It can also be used as a proximity sensor by setting a threshold of analog voltage (or a distance if the output voltages are linearized) to make the robot do a specific task if it comes too close to an object. 
 
 
 
 ### **_How to interface with sensor:_**
 
-In order to interface with the sensor an analog-to-digital converter (ADC) must be used to convert the output analog voltage into a digital value. In the case of the TM4C, it has an ADC that can detect and convert analog voltages of up to +3.3V into a value between 0-4095 (16 bits). The 16-bit value that the ADC will output will be the workable data that you will use from the sensor. You can  use the ADC, GPIO, and DistanceSensor libraries to easily interface with the sensor and not have to worry about manually initializing all the components needed to interface the sensor. 
+In order to interface with the sensor an analog-to-digital converter (ADC) must be used to convert the output analog voltage into a digital value. In the case of the TM4C, it has an ADC that can detect and convert analog voltages of up to +3.3V into a value between 0-4095 (16 bits). The 16-bit value that the ADC will output will be the workable data that you will use from the sensor. You can  use the ADC, GPIO, and DistanceSensor libraries to easily interface with the sensor.
 
 
 
