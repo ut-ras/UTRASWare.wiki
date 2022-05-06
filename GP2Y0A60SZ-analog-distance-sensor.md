@@ -12,7 +12,7 @@ Sensor looks like this:
 
 ### **_What is it?_**
 
-the GP2Y0A60SZ analog distance sensor is just what it sounds like, it is a sensor that outputs a range of analog voltages depending on the distance of an object in front of it. It can detect objects up to 150 cm (60 in).
+the GP2Y0A60SZ is an analog distance sensor that measures the distance from the sensor to an object. It can detect objects up to 150 cm (60 in).
 
 ### **_Specifications:_**
 
@@ -29,17 +29,10 @@ The sensor uses infrared light to detect how far an object is from it and conver
 
 ![](https://a.pololu-files.com/picture/0J9463.1200.jpg?50d730311632c48777c9f60ed0a75f27)
 
-### **_What can it be used for?_**
-
-
-The distance sensor can be used to detect the distance from the sensor to objects. It can also be used as a proximity sensor by setting a threshold of analog voltage (or a distance if the output voltages are linearized) to make the robot do a specific task if it comes too close to an object. 
-
-
 
 ### **_How to interface with sensor:_**
 
-In order to interface with the sensor an analog-to-digital converter (ADC) must be used to convert the output analog voltage into a digital value. In the case of the TM4C, it has an ADC that can detect and convert analog voltages of up to +3.3V into a value between 0-4095 (16 bits). The 16-bit value that the ADC will output will be the workable data that you will use from the sensor. You can  use the ADC, GPIO, and DistanceSensor libraries to easily interface with the sensor.
-
+The distance sensor can be interfaced with nn analog-to-digital converter (ADC). An ADC must be used to convert the output analog voltage into a digital value. The TM4C has several ADC's that can convert analog voltages of up to +3.3V into a value between 0-4095 (16 bits). These ADC can be used to interface the distance sensor. The ADC, GPIO, and Distance Sensor driver/libraries can be used to easily interface the sensor.
 
 
 **In order to interface with the sensor follow these couple of steps:**
